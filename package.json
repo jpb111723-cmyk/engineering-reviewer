@@ -1,8 +1,8 @@
 {
-  "name": "recall-bank",
+  "name": "review-manager",
   "version": "4.0.0",
   "private": true,
-  "description": "Recall Bank - standalone Android app",
+  "description": "Review Manager - standalone Android app",
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/app": "^6.0.2",
