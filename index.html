@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>Recall Bank</title>
+<title>Review Manager</title>
 <style>
 :root{--on-brass:#1a1002;--r:4px;--r-sm:3px;--zoom:1;--banner-h:150px;--sticker-size:110px;--panel-solid:#173a63;--ink:#0f2340;--panel:#173a63;--panel-2:#1e4478;--line:#3c5c86;--line-soft:#2a4a76;--paper:#f5f0e3;--paper-2:#ece4d0;--brass:#c98a3d;--brass-light:#e0ab5f;--correct:#3f9d74;--incorrect:#c1443d;--text:#eef3fa;--text-muted:#93a9c9;--ink-text:#1c2c3e;--font-display:"Arial Narrow","Helvetica Neue Condensed","Segoe UI Semibold",Arial,sans-serif;--font-body:Georgia,"Iowan Old Style","Times New Roman",serif;--font-mono:"Courier New",Courier,monospace}
 *{box-sizing:border-box}
@@ -190,7 +190,7 @@ input[type=color]{width:56px;height:38px;padding:2px;background:var(--ink);borde
 
 <section id="screen-welcome" class="screen">
   <div class="masthead"><span class="tick tl"></span><span class="tick tr"></span>
-    <p class="eyebrow">RECALL BANK</p><h1>WELCOME</h1>
+    <p class="eyebrow">REVIEW MANAGER</p><h1>WELCOME</h1>
     <p class="subhead">Build your own question bank. Name a subject, then add some questions. You can add more any time.</p></div>
   <div class="panel">
     <h3 class="panel-title">1 · Create a subject</h3>
@@ -739,7 +739,7 @@ function parsePack(text) {
   return { groups, loose, skipped };
 }
 function packText(groups) {
-  let t = '#PACK: Recall Bank questions\n\n';
+  let t = '#PACK: Review Manager questions\n\n';
   groups.forEach(g => { t += '#SUBJECT: ' + g.name + '\n#SHORT: ' + g.short + '\n\n' + g.qs.map(qBlockId).join('\n\n') + '\n\n'; });
   return t.replace(/\s+$/, '') + '\n';
 }
@@ -802,7 +802,7 @@ function readFileText(file, cb, err) { const rd = new FileReader(); rd.onload = 
 async function backupAll() {
   const data = JSON.parse(JSON.stringify(S)); delete data.dirty;
   S.dirty = 0; save(); refreshHome();
-  await deliverFile('recall-bank-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'recall-bank', v: 3, t: Date.now(), data }), 'application/json');
+  await deliverFile('review-manager-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'recall-bank', v: 3, t: Date.now(), data }), 'application/json');
 }
 function restoreBackup(text) {
   let f; try { f = JSON.parse(text); } catch (e) {}
@@ -1247,7 +1247,7 @@ function refreshHome() {
   q.forEach(x => c[stOf(x.id)]++);
   $('stat-total').textContent = q.length; $('stat-new').textContent = c.new; $('stat-miss').textContent = c.miss; $('stat-ok').textContent = c.ok;
   const d = cur ? subj(cur) : null, t = $('subject-title');
-  $('subject-eyebrow').textContent = (d ? d.short + ' · ' : '') + 'RECALL BANK';
+  $('subject-eyebrow').textContent = (d ? d.short + ' · ' : '') + 'REVIEW MANAGER';
   t.textContent = d ? d.name.toUpperCase() : '—'; const L = d ? d.name.length : 0; t.classList.toggle('mid', L > 11 && L <= 22); t.classList.toggle('long', L > 22);
   $('subject-subhead').textContent = d ? (q.length ? 'Recall exam · ' + q.length + ' question(s)' : 'No questions yet') : '';
   $('load-status').textContent = d && !q.length ? 'This subject is empty. Open My Questions to add or import some.' : '';
@@ -1368,7 +1368,7 @@ function init() {
   };
   $('share-all').onclick = () => {
     const gs = S.subjects.map(s => groupOf(s.id)).filter(g => g.qs.length); if (!gs.length) return $('share-feedback').textContent = 'You have no questions yet.';
-    $('share-feedback').textContent = ''; deliverFile('my-recall-bank-questions.txt', packText(gs));
+    $('share-feedback').textContent = ''; deliverFile('my-review-manager-questions.txt', packText(gs));
   };
   $('backup-all').onclick = () => { $('backup-feedback').textContent = ''; backupAll(); };
   $('restore-btn').onclick = () => $('restore-file').click();
