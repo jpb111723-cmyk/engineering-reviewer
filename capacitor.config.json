@@ -1,9 +1,0 @@
-{
-  "appId": "com.engineeringreviewer.app",
-  "appName": "Review Manager",
-  "webDir": "www",
-  "backgroundColor": "#0f2340",
-  "server": {
-    "androidScheme": "https"
-  }
-}
