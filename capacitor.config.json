@@ -1,0 +1,9 @@
+{
+  "appId": "com.engineeringreviewer.app",
+  "appName": "Recall Bank",
+  "webDir": "www",
+  "backgroundColor": "#0f2340",
+  "server": {
+    "androidScheme": "https"
+  }
+}
